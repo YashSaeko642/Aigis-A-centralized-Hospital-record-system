@@ -1,0 +1,24 @@
+import { Router } from 'express';
+import { dbState } from '../config/db.js';
+import auth from './auth.routes.js';
+import directory from './directory.routes.js';
+import staff from './staff.routes.js';
+import patient from './patient.routes.js';
+import doctor from './doctor.routes.js';
+import nurse from './nurse.routes.js';
+import finance from './finance.routes.js';
+import er from './er.routes.js';
+import admin from './admin.routes.js';
+
+const r = Router();
+r.get('/health', (req, res) => res.json({ ok: true, db: dbState(), time: new Date() }));
+r.use('/auth', auth);
+r.use('/directory', directory);
+r.use('/staff', staff);
+r.use('/patient', patient);
+r.use('/doctor', doctor);
+r.use('/nurse', nurse);
+r.use('/finance', finance);
+r.use('/er', er);
+r.use('/admin', admin);
+export default r;

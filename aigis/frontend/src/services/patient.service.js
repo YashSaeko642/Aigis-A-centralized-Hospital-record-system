@@ -1,0 +1,11 @@
+import { http } from './http';
+export const overview = () => http.get('/patient/overview');
+export const records = () => http.get('/patient/records');
+export const bills = () => http.get('/patient/bills');
+export const appointments = () => http.get('/patient/appointments');
+export const book = (body) => http.post('/patient/appointments', body);
+export const cancel = (id) => http.patch(`/patient/appointments/${id}/cancel`);
+export const profile = () => http.get('/patient/profile');
+export const saveProfile = (body) => http.put('/patient/profile', body);
+export const setSharing = (shareAcrossHospitals) => http.put('/patient/privacy', { shareAcrossHospitals });
+export const accessLog = () => http.get('/patient/access-log');

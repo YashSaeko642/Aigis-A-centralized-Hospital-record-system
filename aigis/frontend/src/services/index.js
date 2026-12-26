@@ -1,0 +1,10 @@
+export * as authService from './auth.service';
+export * as directoryService from './directory.service';
+export * as staffService from './staff.service';
+export * as chartService from './chart.service';
+export * as patientService from './patient.service';
+export * as doctorService from './doctor.service';
+export * as nurseService from './nurse.service';
+export * as financeService from './finance.service';
+export * as erService from './er.service';
+export * as adminService from './admin.service';
