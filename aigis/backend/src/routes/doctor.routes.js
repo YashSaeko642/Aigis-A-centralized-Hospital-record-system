@@ -10,5 +10,6 @@ r.patch('/appointments/:id', c.setStatus);
 r.route('/surgeries').get(c.surgeries).post(c.createSurgery);
 r.get('/patients', c.patients);
 r.get('/patients/:id', requireDoctorCare, c.chart);
+r.patch('/patients/:id/clinical-summary', requireDoctorCare, c.updateClinicalSummary);
 r.post('/patients/:id/records', requireDoctorCare, c.addRecord);
 export default r;

@@ -8,7 +8,7 @@ import { patientService } from '@/services';
 export function Profile() {
   const act = useAct(); const { data, loading, reload } = useFetch(patientService.profile); const log = useFetch(patientService.accessLog);
   const [f, setF] = useState(null);
-  useEffect(() => { if (data) { const p = data.profile || {}; setF({ name: data.name, dob: p.dob?.slice(0, 10) || '', gender: p.gender || '', bloodGroup: p.bloodGroup || '', phone: p.phone || '', address: p.address || '', allergies: (p.allergies || []).join(', '), conditions: (p.conditions || []).join(', '), medications: (p.medications || []).join(', '), ec: p.emergencyContact || {}, ins: p.insurance || {} }); } }, [data]);
+  useEffect(() => { if (data) { const p = data.profile || {}; setF({ name: data.name, dob: p.dob?.slice(0, 10) || '', gender: p.gender || '', bloodGroup: p.bloodGroup || '', phone: p.phone || '', address: p.address || '', ec: p.emergencyContact || {}, ins: p.insurance || {} }); } }, [data]);
   if (loading || !f) return <Skeleton rows={4} />;
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const sub = (g, k) => (e) => setF({ ...f, [g]: { ...f[g], [k]: e.target.value } });
@@ -22,16 +22,18 @@ export function Profile() {
           <div className="form two"><Field label="Full name"><input value={f.name} onChange={set('name')} /></Field><Field label="Date of birth"><input type="date" value={f.dob} onChange={set('dob')} /></Field>
             <Field label="Gender"><input value={f.gender} onChange={set('gender')} /></Field><Field label="Blood group"><input value={f.bloodGroup} onChange={set('bloodGroup')} /></Field>
             <Field label="Phone"><input value={f.phone} onChange={set('phone')} /></Field><Field label="Address"><input value={f.address} onChange={set('address')} /></Field></div>
-          <Field label="Allergies (comma separated)"><input value={f.allergies} onChange={set('allergies')} /></Field>
-          <Field label="Conditions"><input value={f.conditions} onChange={set('conditions')} /></Field>
-          <Field label="Current medications"><input value={f.medications} onChange={set('medications')} /></Field>
           <h3>Emergency contact</h3>
           <div className="form two"><Field label="Name"><input value={f.ec.name || ''} onChange={sub('ec', 'name')} /></Field><Field label="Phone"><input value={f.ec.phone || ''} onChange={sub('ec', 'phone')} /></Field></div>
           <h3>Insurance</h3>
           <div className="form two"><Field label="Provider"><input value={f.ins.provider || ''} onChange={sub('ins', 'provider')} /></Field><Field label="Policy number"><input value={f.ins.policyNo || ''} onChange={sub('ins', 'policyNo')} /></Field></div>
-          <button className="btn">Save changes</button>
+          <button className="btn">Save personal details</button>
         </form></Glass>
         <div className="stack" style={{ alignContent: 'start' }}>
+          <Glass className="pad stack"><h2>Clinical summary</h2><p className="mute sm">Allergies, conditions, and medications are maintained by your treating clinical team. You can review them here.</p>
+            <div><b>Allergies</b><p className="mute sm">{data.profile?.allergies?.join(', ') || 'None documented'}</p></div>
+            <div><b>Conditions</b><p className="mute sm">{data.profile?.conditions?.join(', ') || 'None documented'}</p></div>
+            <div><b>Medications</b><p className="mute sm">{data.profile?.medications?.join(', ') || 'None documented'}</p></div>
+          </Glass>
           <Glass className="pad stack"><h2>Sharing</h2>
             <label className="row between"><span>Let doctors at other hospitals see my history<div className="mute sm">When off, a doctor only sees records from their own hospital. Emergency access still works.</div></span>
               <input type="checkbox" className="switch" checked={data.privacy.shareAcrossHospitals} onChange={(e) => share(e.target.checked)} /></label></Glass>

@@ -12,7 +12,7 @@ export const publicUser = (u) => ({
 });
 
 export async function registerPatient(body) {
-  requireFields(body, ['name', 'email', 'password']);
+  requireFields(body, ['name', 'email', 'password', 'dob', 'address']);
   if (!isEmail(body.email)) throw new ApiError(400, 'Enter a valid email address.');
   validatePassword(body.password);
   if (await User.exists({ email: body.email.toLowerCase() })) throw new ApiError(409, 'An account with this email already exists.');
@@ -20,7 +20,15 @@ export async function registerPatient(body) {
   const user = await User.create({
     name: body.name.trim(), email: body.email, passwordHash: await hashPassword(body.password),
     roles: ['patient'], uhid: generateUhid(),
-    profile: { dob: body.dob || undefined, gender: body.gender, phone: body.phone, bloodGroup: body.bloodGroup },
+    profile: {
+      dob: body.dob || undefined, gender: body.gender, phone: body.phone,
+      address: body.address, bloodGroup: body.bloodGroup,
+      emergencyContact: {
+        name: body.emergencyContact?.name,
+        phone: body.emergencyContact?.phone,
+        relation: body.emergencyContact?.relation,
+      },
+    },
   });
   return { token: signToken(user), user: publicUser(user) };
 }
