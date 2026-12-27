@@ -29,7 +29,7 @@ npm run check-db
 npm run dev
 ```
 
-Open **http://localhost:5173**. The first start creates the demo data automatically.
+Open **http://localhost:5173**. The first start creates the configured administrator and a hospital workspace. Patients register through the app; patient accounts and clinical histories are not preloaded.
 
 Run them separately if you prefer: `npm run backend` and `npm run frontend`.
 
@@ -48,20 +48,9 @@ Run them separately if you prefer: `npm run backend` and `npm run frontend`.
 
 ---
 
-## Demo accounts
+## Initial access
 
-Password for all demo accounts is **`Aigis@2026`** (the admin uses `ADMIN_PASSWORD`).
-
-| Account | Email |
-|---|---|
-| **Admin, acts as every role** | `kanwarzen642@gmail.com` |
-| Doctors | `meera.rao@aigis.demo`, `arjun.menon@aigis.demo`, `sana.iqbal@aigis.demo` |
-| Nurse | `priya.nair@aigis.demo` |
-| Finance | `rohan.das@aigis.demo` |
-| Emergency | `vikram.shah@aigis.demo` |
-| Patients | `ananya@`, `rahul@`, `isha@`, `faiz@` + `aigis.demo` |
-
-The admin account has a **role switcher** at the top, so one login can demonstrate Patient, Doctor, Nurse, Finance, Emergency and Admin. Reset all demo data with `npm run seed`.
+The administrator is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env`. Use the admin workspace to create staff accounts. Patients create their own accounts through the signup page. `npm run seed -- --reset` resets the database and recreates the administrator and hospital; it does not add patients, appointments, or medical histories. This reset deletes all current Aigis data.
 
 ---
 
@@ -69,8 +58,8 @@ The admin account has a **role switcher** at the top, so one login can demonstra
 
 | Role | Can | Cannot see |
 |---|---|---|
-| **Patient** | Records from every hospital, book appointments, bills, edit profile, control cross-hospital sharing, see who opened their chart | Doctors' private notes |
-| **Doctor** | Clock in, schedule, surgeries, charts of patients in their care, add records and private notes | Charts of patients with no care relationship |
+| **Patient** | Records from every hospital, book appointments, bills, edit personal details, control cross-hospital sharing, see who opened their chart | Doctors' private notes; clinical-summary edits |
+| **Doctor** | Clock in, schedule, surgeries, charts of patients in their care, update the clinical summary, add records and private notes | Charts of patients with no care relationship |
 | **Nurse** | Clock in, ward board, allergies, medications, vitals, record vitals | Diagnosis text, billing, other hospitals' records |
 | **Finance** | Clock in, billing overview, mark payments, update insurance claims | Anything clinical |
 | **Emergency** | Break-glass access to full cross-hospital history (reason required and shown to patient) | Records marked confidential |
@@ -161,8 +150,8 @@ Base path `/api`. Send `Authorization: Bearer <token>` and `X-Role: <role>`. `GE
 ## Demo script
 
 1. **Landing page:** click through Doctor, Nurse, Finance and Emergency in the "same patient, different view" panel.
-2. **Patient:** records from two hospitals, book a slot, *Profile & privacy* (sharing switch, access log).
-3. **Doctor:** clock in, check in a patient, open the chart, add a record with a private note, complete the visit (a bill is created automatically).
+2. **Patient:** register an account, complete personal details, book a slot, and review *Profile & privacy* (sharing switch, access log).
+3. **Doctor:** clock in, check in a patient, open the chart, update the clinical summary, add an encounter record with a private note, complete the visit (a bill is created automatically).
 4. **Nurse:** ward board, compare the nurse view with the doctor view, record vitals.
 5. **Finance:** mark the new bill paid, update the claim, open a patient (no clinical data).
 6. **Emergency:** search Isha Kapoor, state the emergency, unlock her history, note the "records not shown" notice.

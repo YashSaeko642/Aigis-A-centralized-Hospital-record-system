@@ -18,6 +18,17 @@ const userSchema = new Schema({
   profile: {
     dob: Date, gender: String, bloodGroup: String, phone: String, address: String,
     allergies: [String], conditions: [String], medications: [String],
+    clinicalSummary: {
+      allergies: [String], conditions: [String], medications: [String],
+      updatedAt: Date, updatedBy: { type: Schema.Types.ObjectId, ref: 'User' },
+      hospital: { type: Schema.Types.ObjectId, ref: 'Hospital' },
+    },
+    clinicalSummaryHistory: [{
+      allergies: [String], conditions: [String], medications: [String],
+      updatedAt: { type: Date, default: Date.now },
+      author: { type: Schema.Types.ObjectId, ref: 'User' },
+      hospital: { type: Schema.Types.ObjectId, ref: 'Hospital' },
+    }],
     emergencyContact: { name: String, phone: String, relation: String },
     insurance: { provider: String, policyNo: String, validTill: String, coverage: Number },
   },

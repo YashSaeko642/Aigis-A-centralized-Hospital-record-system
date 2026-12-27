@@ -1,7 +1,6 @@
 import { Appointment, Record, Bill, AccessLog, User } from '../models/index.js';
 import { ApiError } from '../utils/ApiError.js';
 import { todayStr } from '../utils/dates.js';
-import { toList } from '../utils/validators.js';
 import { freeSlots } from './slot.service.js';
 
 export async function overview(userId) {
@@ -19,7 +18,6 @@ export async function updateProfile(user, b) {
   const p = user.profile;
   Object.assign(p, {
     dob: b.dob || p.dob, gender: b.gender, bloodGroup: b.bloodGroup, phone: b.phone, address: b.address,
-    allergies: toList(b.allergies), conditions: toList(b.conditions), medications: toList(b.medications),
     emergencyContact: b.emergencyContact, insurance: b.insurance,
   });
   if (b.name && b.name.trim()) user.name = b.name.trim();

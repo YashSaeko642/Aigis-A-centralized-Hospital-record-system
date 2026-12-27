@@ -1,4 +1,4 @@
-// npm run seed  →  wipes the Aigis database and recreates the demo data.
+// npm run seed -- --reset  →  resets Aigis and recreates only its administrator and hospital.
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import { seed } from './index.js';

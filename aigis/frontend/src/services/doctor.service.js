@@ -5,3 +5,4 @@ export const surgeries = () => http.get('/doctor/surgeries');
 export const createSurgery = (body) => http.post('/doctor/surgeries', body);
 export const patients = () => http.get('/doctor/patients');
 export const addRecord = (patientId, body) => http.post(`/doctor/patients/${patientId}/records`, body);
+export const updateClinicalSummary = (patientId, body) => http.patch(`/doctor/patients/${patientId}/clinical-summary`, body);

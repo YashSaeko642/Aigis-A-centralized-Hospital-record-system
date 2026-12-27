@@ -15,3 +15,5 @@ export const chart = asyncHandler(async (req, res) => {
   res.json(view);
 });
 export const addRecord = asyncHandler(async (req, res) => res.status(201).json(await svc.addRecord(req.user, req.params.id, req.body)));
+export const updateClinicalSummary = asyncHandler(async (req, res) =>
+  res.json(await svc.updateClinicalSummary(req.user, req.params.id, req.body)));
