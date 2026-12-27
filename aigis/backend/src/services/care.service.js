@@ -1,4 +1,4 @@
-import { Appointment, Surgery, Record, User } from '../models/index.js';
+import { Admission, Appointment, Surgery, Record, User } from '../models/index.js';
 import { idCard } from './chart.service.js';
 
 export async function doctorHasCareRelationship(doctorId, patientId) {
@@ -11,6 +11,8 @@ export async function doctorHasCareRelationship(doctorId, patientId) {
 export async function nurseHasPatientOnBoard(hospitalId, patientId) {
   if (!hospitalId) return false;
   return Boolean(
+    (await Admission.exists({ hospital: hospitalId, patient: patientId, status: 'admitted' }))
+    ||
     (await Appointment.exists({ hospital: hospitalId, patient: patientId, status: { $in: ['booked', 'checked-in'] } }))
     || (await Surgery.exists({ hospital: hospitalId, patient: patientId, status: { $in: ['scheduled', 'in-progress'] } })));
 }

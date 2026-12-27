@@ -9,6 +9,7 @@ import nurse from './nurse.routes.js';
 import finance from './finance.routes.js';
 import er from './er.routes.js';
 import admin from './admin.routes.js';
+import intake from './intake.routes.js';
 
 const r = Router();
 r.get('/health', (req, res) => res.json({ ok: true, db: dbState(), time: new Date() }));
@@ -21,4 +22,5 @@ r.use('/nurse', nurse);
 r.use('/finance', finance);
 r.use('/er', er);
 r.use('/admin', admin);
+r.use('/intake', intake);
 export default r;

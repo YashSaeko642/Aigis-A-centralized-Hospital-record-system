@@ -5,4 +5,6 @@ export { Appointment } from './Appointment.js';
 export { Surgery } from './Surgery.js';
 export { Bill } from './Bill.js';
 export { Shift } from './Shift.js';
+export { ShiftSchedule } from './ShiftSchedule.js';
+export { Admission } from './Admission.js';
 export { AccessLog } from './AccessLog.js';

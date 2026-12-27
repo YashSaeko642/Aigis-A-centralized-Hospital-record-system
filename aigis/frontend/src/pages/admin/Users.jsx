@@ -28,7 +28,7 @@ function AddUser({ hospitals, onClose, onDone, act }) {
       <form className="form" onSubmit={save}>
         <Field label="Full name"><input value={f.name} onChange={set('name')} required /></Field>
         <div className="form two"><Field label="Email"><input type="email" value={f.email} onChange={set('email')} required /></Field><Field label="Temporary password"><input value={f.password} onChange={set('password')} minLength={8} required /></Field>
-          <Field label="Role"><select value={f.role} onChange={set('role')}>{['doctor', 'nurse', 'finance', 'er', 'admin'].map((r) => <option key={r}>{r}</option>)}</select></Field>
+          <Field label="Role"><select value={f.role} onChange={set('role')}>{['doctor', 'nurse', 'reception', 'finance', 'er', 'admin'].map((r) => <option key={r}>{r}</option>)}</select></Field>
           <Field label="Hospital"><select value={f.hospital} onChange={set('hospital')} required><option value="">Select</option>{hospitals.map((h) => <option key={h._id} value={h._id}>{h.name}</option>)}</select></Field>
           <Field label="Department"><input value={f.department} onChange={set('department')} /></Field><Field label="Specialization"><input value={f.specialization} onChange={set('specialization')} /></Field></div>
         <button className="btn">Create account</button>

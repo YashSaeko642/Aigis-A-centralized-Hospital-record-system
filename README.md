@@ -60,10 +60,11 @@ The administrator is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend
 |---|---|---|
 | **Patient** | Records from every hospital, book appointments, bills, edit personal details, control cross-hospital sharing, see who opened their chart | Doctors' private notes; clinical-summary edits |
 | **Doctor** | Clock in, schedule, surgeries, charts of patients in their care, update the clinical summary, add records and private notes | Charts of patients with no care relationship |
-| **Nurse** | Clock in, ward board, allergies, medications, vitals, record vitals | Diagnosis text, billing, other hospitals' records |
+| **Nurse** | Schedule and clock shifts, see current IPD admissions and their upcoming appointments, allergies, medications, vitals, medication and hygiene checks | Diagnosis text, billing, other hospitals' records |
+| **Reception** | Register IPD admissions, ward and bed, upcoming inpatient treatments, discharge patients | Clinical charts and notes |
 | **Finance** | Clock in, billing overview, mark payments, update insurance claims | Anything clinical |
 | **Emergency** | Break-glass access to full cross-hospital history (reason required and shown to patient) | Records marked confidential |
-| **Admin** | Create staff, enable or disable accounts, audit trail | Clinical charts (opened through clinical roles) |
+| **Admin** | Create staff including reception, manage IPD admissions, enable or disable accounts, audit trail | Clinical charts (opened through clinical roles) |
 
 ---
 
@@ -152,11 +153,12 @@ Base path `/api`. Send `Authorization: Bearer <token>` and `X-Role: <role>`. `GE
 1. **Landing page:** click through Doctor, Nurse, Finance and Emergency in the "same patient, different view" panel.
 2. **Patient:** register an account, complete personal details, book a slot, and review *Profile & privacy* (sharing switch, access log).
 3. **Doctor:** clock in, check in a patient, open the chart, update the clinical summary, add an encounter record with a private note, complete the visit (a bill is created automatically).
-4. **Nurse:** ward board, compare the nurse view with the doctor view, record vitals.
-5. **Finance:** mark the new bill paid, update the claim, open a patient (no clinical data).
-6. **Emergency:** search Isha Kapoor, state the emergency, unlock her history, note the "records not shown" notice.
-7. **Patient again:** the emergency access and its reason appear in the access log.
-8. **Admin:** audit trail, create a staff account.
+4. **Reception:** admit a registered patient to IPD, add upcoming treatments, and discharge when appropriate.
+5. **Nurse:** schedule a shift, review admitted patients and their upcoming appointments, record shift vitals, medication, and hygiene checks.
+6. **Finance:** mark the new bill paid, update the claim, open a patient (no clinical data).
+7. **Emergency:** search a patient, state the emergency, unlock their history, note the "records not shown" notice.
+8. **Patient again:** emergency access and its reason appear in the access log.
+9. **Admin:** audit trail, create staff and reception accounts.
 
 ---
 

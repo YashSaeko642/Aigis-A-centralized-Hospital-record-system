@@ -16,6 +16,7 @@ export function RecordCard({ r, defaultOpen }) {
         {r.diagnosis && <div className="kv"><small>Diagnosis</small>{r.diagnosis}</div>}
         {r.notes && <div className="kv"><small>Clinical notes</small>{r.notes}</div>}
         {r.nursingNotes && <div className="kv"><small>Nursing notes</small>{r.nursingNotes}</div>}
+        {r.shiftPeriod && <div className="chips"><Badge tone="blue">{r.shiftPeriod} shift</Badge>{r.medicationStatus && <Badge tone={r.medicationStatus === 'given' ? 'mint' : 'amber'}>Medication {r.medicationStatus}</Badge>}{r.hygieneStatus && <Badge tone={r.hygieneStatus === 'maintained' ? 'mint' : 'amber'}>Hygiene {r.hygieneStatus}</Badge>}</div>}
         {r.privateNotes && <div className="kv"><small>Your private notes</small>{r.privateNotes}</div>}
         {r.vitals && Object.values(r.vitals).some(Boolean) && (
           <div className="chips">{r.vitals.bp && <Badge tone="gray">BP {r.vitals.bp}</Badge>}{r.vitals.pulse && <Badge tone="gray">Pulse {r.vitals.pulse}</Badge>}{r.vitals.temp && <Badge tone="gray">{r.vitals.temp}°C</Badge>}{r.vitals.spo2 && <Badge tone="gray">SpO₂ {r.vitals.spo2}%</Badge>}{r.vitals.weight && <Badge tone="gray">{r.vitals.weight} kg</Badge>}</div>)}

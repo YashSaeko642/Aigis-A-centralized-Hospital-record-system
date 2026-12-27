@@ -21,6 +21,7 @@ const nursingRecord = (r) => ({
   id: r._id, date: r.date, type: r.type, title: r.title, department: r.department,
   hospital: r.hospital?.name, author: r.author?.name, vitals: r.vitals,
   prescriptions: r.prescriptions, nursingNotes: r.nursingNotes,
+  shiftPeriod: r.shiftPeriod, medicationStatus: r.medicationStatus, hygieneStatus: r.hygieneStatus,
 });
 
 export async function chartFor(patientId, role, viewer) {

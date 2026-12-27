@@ -31,4 +31,5 @@ export const http = {
   post: (p, body = {}) => request(p, { method: 'POST', body }),
   put: (p, body = {}) => request(p, { method: 'PUT', body }),
   patch: (p, body = {}) => request(p, { method: 'PATCH', body }),
+  delete: (p) => request(p, { method: 'DELETE' }),
 };

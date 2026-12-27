@@ -14,6 +14,9 @@ const schema = new Schema({
   notes: String,
   privateNotes: String,   // only the authoring doctor ever sees this
   nursingNotes: String,
+  shiftPeriod: { type: String, enum: ['morning', 'afternoon', 'evening'] },
+  medicationStatus: { type: String, enum: ['given', 'not-given', 'not-due'] },
+  hygieneStatus: { type: String, enum: ['maintained', 'assistance-needed', 'not-done'] },
   vitals: { bp: String, pulse: Number, temp: Number, spo2: Number, weight: Number },
   prescriptions: [{ drug: String, dose: String, duration: String }],
   labResults: [{ test: String, value: String, range: String, flag: String }],

@@ -9,7 +9,7 @@ import { isEmail, requireFields, validatePassword } from '../utils/validators.js
 export async function overview() {
   const [patients, staff, appointmentsToday, onShift, emergencyAccess7d] = await Promise.all([
     User.countDocuments({ roles: 'patient' }),
-    User.countDocuments({ roles: { $in: ['doctor', 'nurse', 'finance', 'er'] } }),
+    User.countDocuments({ roles: { $in: ['doctor', 'nurse', 'finance', 'er', 'reception'] } }),
     Appointment.countDocuments({ date: todayStr(), status: { $ne: 'cancelled' } }),
     Shift.countDocuments({ clockOut: null }),
     AccessLog.countDocuments({ emergency: true, createdAt: { $gte: new Date(Date.now() - 7 * 864e5) } }),

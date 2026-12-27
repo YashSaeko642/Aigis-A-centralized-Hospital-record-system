@@ -8,3 +8,4 @@ export * as nurseService from './nurse.service';
 export * as financeService from './finance.service';
 export * as erService from './er.service';
 export * as adminService from './admin.service';
+export * as intakeService from './intake.service';
